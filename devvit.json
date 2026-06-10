@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modvision",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "📊 Create ModVision Dashboard",
+        "description": "Community health dashboard for mod teams",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "🎬 ModVision — Demo Data",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/inject-demo"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "modvision-collect": {
+        "endpoint": "/internal/triggers/scheduler/collect-stats",
+        "cron": "0 * * * *"
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "settings": {
+    "subreddit": {
+      "dashboardAccess": {
+        "type": "select",
+        "label": "Who can view the dashboard?",
+        "options": [
+          { "label": "Everyone", "value": "everyone" },
+          { "label": "Moderators only", "value": "mods_only" }
+        ],
+        "defaultValue": "everyone"
+      },
+      "dmAlerts": {
+        "type": "boolean",
+        "label": "Send DM alerts to mods for critical alerts",
+        "defaultValue": true
+      }
+    }
+  }
+}
